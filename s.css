@@ -147,3 +147,13 @@ footer{grid-area:3/1/4/7;padding:0;gap:0;display:grid;grid-template:1fr auto/rep
 @media(max-aspect-ratio:4/5){.cb h3[class^=lg]{height:clamp(52px,7.6vh,110px);margin:0}.lg-ucla img{height:38px!important}}
 
 @media(max-aspect-ratio:4/5){.rv{left:0;transform:none;white-space:normal;width:42%;font-size:12px}}
+
+/* hero intro hugs its text */
+.intro{align-self:end;height:auto!important;min-height:0!important;padding:var(--pad)!important}
+
+/* subject icons, and the ratio */
+.door{position:relative}.ico{width:clamp(40px,4.3vw,92px);height:auto;aspect-ratio:1;flex:none;display:block}.door .ico{position:absolute;right:calc(var(--pad)*.8);bottom:calc(var(--pad)*.75);max-height:11vh;width:min(4.3vw,9.6vh);min-width:36px;transition:color .3s}.door:hover .ico{color:var(--red)}#ji{position:absolute;left:calc(var(--pad)*.8);top:calc(var(--pad)*.7)}#ji .ico{width:min(4.3vw,9.6vh);min-width:36px}
+#seat [data-l=adult] b{font-size:min(6.4vw,13.5vh);line-height:.9;letter-spacing:-.05em}
+@media(max-aspect-ratio:4/5){.door:before{display:none}.door .ico{position:static;width:clamp(30px,5.6vw,52px);min-width:0}.door.on .ico{color:var(--red)}#ji .ico{width:28px;min-width:0}#ji{left:10px;top:10px}#seat [data-l=adult] b{font-size:min(15vw,8vh)}}
+@media(max-height:520px) and (min-aspect-ratio:4/5){#ji{display:none}.door .ico{min-width:26px;width:26px}}
+.dd.open{padding:0!important;grid-area:auto!important}

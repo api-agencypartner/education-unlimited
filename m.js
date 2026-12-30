@@ -5,7 +5,7 @@ function size(){W=root.clientWidth;H=calm||innerWidth>900?innerHeight:$('.stage'
 if(innerWidth<=900){root.style.setProperty('--H',innerHeight+'px')}size();
 /* place: on a portrait screen the six by three room turns on its side */
 $$('[data-c]').forEach(e=>{const c=+e.dataset.c,r=+e.dataset.r;if(e.classList.contains('wk')){e._p=[r,c];return}e._p=[r,c]});
-function place(){$$('.pane,.wk').forEach(e=>{let[r,c]=e._p;if(tall){if(e.classList.contains('face')){const i=(r-1)*6+c-1;[r,c]=[(i/3|0)+1,i%3+1]}else if(e.classList.contains('pane')){const i=(r-2)*6+c-1;[r,c]=[(i/3|0)+3,i%3+1]}else r+=1}e.style.gridArea=`${r}/${c}`;e._g=[r,c]})}place();
+function place(){$$('.pane,.wk').forEach(e=>{if(!e._p)return;let[r,c]=e._p;if(tall){if(e.classList.contains('face')){const i=(r-1)*6+c-1;[r,c]=[(i/3|0)+1,i%3+1]}else if(e.classList.contains('pane')){const i=(r-2)*6+c-1;[r,c]=[(i/3|0)+3,i%3+1]}else r+=1}e.style.gridArea=`${r}/${c}`;e._g=[r,c]})}place();
 /* sessions */
 const S=EU_S,day=864e5,w0=Date.UTC(2027,5,6),weekOf=s=>Math.floor((Date.parse(s.s+'T00:00Z')-w0)/day/7),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'],sd=t=>{const x=new Date(t);return M[x.getUTCMonth()]+' '+x.getUTCDate()},fs=$('#fs'),fl=$('#fl'),fg=$('#fg'),rows=$('#rows'),wks=$$('.wk');let cur=-1,by=[],lastShow=0;
 const hit=()=>S.filter(s=>(!fs.value||s.t===fs.value)&&(!fl.value||s.l===fl.value)&&(!fg.value||(s.g[0]<=+fg.value&&s.g[1]>=+fg.value)));
@@ -68,7 +68,7 @@ const doorF=y=>{const p=clamp((y-A.s)/A.sl)*5,i=Math.min(4,Math.floor(p));return
 let hc=-1;function hour(i){if(i===hc)return;hc=i;const h=hrs[i];$('#hb').textContent=h.firstElementChild.textContent;$('#hs').textContent=h.lastElementChild.textContent;shots.forEach((e,j)=>e.classList.toggle('on',j===i));$$('.way').forEach(e=>e.classList.toggle('off',i>=+e.dataset.end))}
 const hrs=$$('.hr'),shots=$$('.shots img'),doors=$$('.door').map(e=>({e})),vf=$$('.vq figure').map(f=>({f,w:$$('blockquote span',f)})),vi=$$('.vp img'),vn=$$('.vn');let dc=-1,vc=-1;
 function speak(y){const p=clamp((y-A.v)/A.vl)*4,i=Math.min(3,Math.floor(p)),q=p-i;if(i!==vc){vc=i;vf.forEach((o,j)=>o.f.classList.toggle('on',j===i));vi.forEach((e,j)=>e.classList.toggle('on',j===i));vn.forEach((e,j)=>e.classList.toggle('on',j===i))}vn.forEach((e,j)=>e.style.setProperty('--p',j<i?1:j===i?q.toFixed(3):0));const w=vf[i].w,n=i===0?Math.round(clamp((y-(A.v-H*.4))/(A.vl*.15+H*.4))*w.length):Math.round(clamp(q/.55+.15)*w.length);if(vf[i].n!==n){vf[i].n=n;w.forEach((e,k)=>e.classList.toggle('on',k<n))}}
-function door(y){const n=Math.round(doorF(y));if(n!==dc){subject(n,dc);dc=n;const q=doors[n].e.dataset;$('#jb').textContent=q.n;$('#js').textContent=tall?q.q+' sessions':q.d+'. '+q.q+' sessions.';$('#sd').textContent=q.d}}
+function door(y){const n=Math.round(doorF(y));if(n!==dc){subject(n,dc);dc=n;const q=doors[n].e.dataset;$('#jb').textContent=q.n;$('#ji').innerHTML=doors[n].e.firstElementChild.outerHTML;$('#js').textContent=tall?q.q+' sessions':q.d+'. '+q.q+' sessions.';$('#sd').textContent=q.d}}
 const ease2=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 function setL(k){if(k===lab)return;lab=k;label(k);seat.style.pointerEvents=k?'auto':'none';seat.tabIndex=k?0:-1;seat.toggleAttribute('aria-hidden',!k)}
 /* campuses: all four on one screen, the seat steps along their links */
