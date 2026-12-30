@@ -58,7 +58,7 @@ if(y<A.s+A.sl){const t=in_(A.s,.72);setL(t>.5?'subj':'hour');return lerpR(HC(5),
 const TC=tall?[0,H*5/6,W,H/6]:[0,H*2/3,W/3,H/3];if(y<A.t+A.tl){const t=in_(A.t,.72);setL(t>.5?'adult':'subj');return lerpR(SC(4),TC,t)}
 if(y<A.c+A.cl){const t=in_(A.c,.72),o=campF(y);if(t>.5)campus(Math.round(o));setL(t>.6?'camp':t<.35?'adult':'');return lerpR(TC,CC(o),t)}
 if(y<A.v+A.vl){const t=in_(A.v,.72);setL(t>.6?'survey':t<.3?'camp':'');return lerpR(CC(3),cell(C,R),t)}
-if(y<A.q+A.ql){const t=in_(A.q,.72);setL(t<.3?'survey':'');return lerpR(cell(C,R),[0,0,W,H],t)}
+if(y<A.q+A.ql){const t=in_(A.q,.72);if(y>A.q+A.ql*.86){setL('enroll');return cell(C,R)}setL(t<.3?'survey':'');return lerpR(cell(C,R),[0,0,W,H],t)}
 /* the red fold scrolls away and leaves the seat behind in its corner */
 if(y<A.f+A.fl){setL('enroll');return cell(C,R)}
 /* the last scroll: it takes eight of the eighteen */
@@ -69,7 +69,9 @@ const SC=o=>tall?cell(3,6):[(o)*W/C,H*2/3,W/C,H/3];
 const doorF=y=>{const p=clamp((y-A.s)/A.sl)*5,i=Math.min(4,Math.floor(p));return i+(i<4?ease(seg(p-i,.5,1)):0)};
 let hc=-1;function hour(i){if(i===hc)return;hc=i;const h=hrs[i];$('#hb').textContent=h.firstElementChild.textContent;$('#hs').textContent=h.lastElementChild.textContent;shots.forEach((e,j)=>e.classList.toggle('on',j===i));$$('.way').forEach(e=>e.classList.toggle('off',i>=+e.dataset.end))}
 const hrs=$$('.hr'),shots=$$('.shots img'),doors=$$('.door').map(e=>({e})),vf=$$('.vq figure').map(f=>({f,w:$$('blockquote span',f)})),vi=$$('.vp img'),vn=$$('.vn'),qas=$$('.qa'),qns=$$('.qn');let dc=-1,vc=-1,qc=-1;
-function quiz(y){const i=Math.min(5,Math.floor(clamp((y-A.q)/A.ql)*6));if(i===qc)return;qc=i;qas.forEach((e,j)=>{e.classList.toggle('on',j===i);e.classList.toggle('was',j<i)});qns.forEach((e,j)=>{e.classList.toggle('on',j===i);e.setAttribute('aria-pressed',j===i)})}
+/* the shown answer always leaves before another is let in, however fast the scroll */
+let qs=-1,qt=0;function quizIn(){qt=0;qs=qc;qas.forEach((e,j)=>{if(j!==qs)e.classList.toggle('was',j<qs)});qas[qs].classList.add('on')}
+function quiz(y){const i=Math.min(5,Math.floor(clamp((y-A.q)/A.ql)*6));if(i===qc)return;qc=i;qns.forEach((e,j)=>{e.classList.toggle('on',j===i);e.setAttribute('aria-pressed',j===i)});if(qs<0&&!qt){quizIn();return}if(qt)return;const o=qas[qs];o.classList.toggle('was',qs<i);o.classList.remove('on');qt=setTimeout(quizIn,270)}
 const qY=i=>A.q+A.ql*((i+.35)/6);
 function speak(y){const p=clamp((y-A.v)/A.vl)*4,i=Math.min(3,Math.floor(p)),q=p-i;if(i!==vc){vc=i;vf.forEach((o,j)=>o.f.classList.toggle('on',j===i));vi.forEach((e,j)=>e.classList.toggle('on',j===i));vn.forEach((e,j)=>e.classList.toggle('on',j===i))}vn.forEach((e,j)=>e.style.setProperty('--p',j<i?1:j===i?q.toFixed(3):0));const w=vf[i].w,n=i===0?Math.round(clamp((y-(A.v-H*.4))/(A.vl*.15+H*.4))*w.length):Math.round(clamp(q/.55+.15)*w.length);if(vf[i].n!==n){vf[i].n=n;w.forEach((e,k)=>e.classList.toggle('on',k<n))}}
 function door(y){const n=Math.round(doorF(y));if(n!==dc){subject(n,dc);dc=n;const q=doors[n].e.dataset;$('#jb').textContent=q.n;$('#ji').innerHTML=doors[n].e.firstElementChild.outerHTML;$('#js').textContent=tall?q.q+' sessions':q.d+'. '+q.q+' sessions.';$('#sd').textContent=q.d}}

@@ -190,3 +190,6 @@ footer{grid-area:3/1/4/7;padding:0;gap:0;display:grid;grid-template:1fr auto/rep
 
 .qf a{text-decoration:underline;text-underline-offset:.2em}
 @supports(overflow:clip){.stage{overflow:clip}}
+
+/* one answer leaves completely before the next arrives */
+.an i,.an span+span i{transition:transform .24s cubic-bezier(.55,0,.9,.45) 0s}.qa{transition:visibility 0s .26s}.qa.on .an i,.qa.on.was .an i,.qa.on .an span+span i{transition:transform .62s cubic-bezier(.16,.84,.3,1) 0s}.qa.on .an span+span i{transition-delay:.05s}.qa h3,.ex{transition:opacity .16s}.qa.on h3,.qa.on .ex{transition:opacity .4s .06s}
