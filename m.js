@@ -53,14 +53,14 @@ if(y<A.w+A.wl){const t=ease(seg(y,A.w-H*.72,A.w));const wp=clamp((y-A.w)/A.wl)*9
 /* six hours, six columns */
 const in_=(p,f)=>ease(seg(y,p-H*f,p)),HC=i=>tall?cell(i%3+1,5+(i/3|0)):cell(i+1,3);
 if(y<A.d+A.dl){const t=in_(A.d,.72),p=clamp((y-A.d)/A.dl)*6,i=Math.min(5,Math.floor(p)),f=i<5?ease(seg(p-i,.5,1)):0;hour(f>.5?i+1:i);setL(t>.55?'hour':'week');if(ready)show(8);return lerpR(A.wk[8],lerpR(HC(i),HC(Math.min(5,i+1)),f),t)}
-if(y<A.f+A.fl){setL(in_(A.f,.72)>.5?'enroll':'hour');return cell(C,R)}
-if(y<A.s+A.sl){const t=in_(A.s,.72);setL(t>.5?'subj':'enroll');return lerpR(cell(C,R),SC(doorF(y)),t)}
+if(y<A.s+A.sl){const t=in_(A.s,.72);setL(t>.5?'subj':'hour');return lerpR(HC(5),SC(doorF(y)),t)}
 const TC=tall?[0,H*5/6,W,H/6]:[0,H*2/3,W/3,H/3];if(y<A.t+A.tl){const t=in_(A.t,.72);setL(t>.5?'adult':'subj');return lerpR(SC(4),TC,t)}
 if(y<A.c+A.cl){const t=in_(A.c,.72),o=campF(y);if(t>.5)campus(Math.round(o));setL(t>.6?'camp':t<.35?'adult':'');return lerpR(TC,CC(o),t)}
 if(y<A.v+A.vl){const t=in_(A.v,.72);setL(t>.6?'survey':t<.3?'camp':'');return lerpR(CC(3),cell(C,R),t)}
 const QC=tall?cell(3,6):cell(1,3);if(y<A.q+A.ql){const t=in_(A.q,.72);setL(t>.5?'ask':'survey');return lerpR(cell(C,R),QC,t)}
+if(y<A.f+A.fl){const t=in_(A.f,.72);setL(t>.5?'enroll':'ask');return lerpR(QC,cell(C,R),t)}
 /* the last scroll: it takes eight of the eighteen */
-const BIG=tall?[0,0,W,H/2]:[0,0,W*4/6,H*2/3],t=ease2(clamp((y-(A.z-H*.55))/(H*.55+A.zl*.45)));setL(t>.86?'take':t>.12?'':'ask');return lerpR(QC,BIG,t)}
+const BIG=tall?[0,0,W,H/2]:[0,0,W*4/6,H*2/3],t=ease2(clamp((y-(A.z-H*.55))/(H*.55+A.zl*.45)));setL(t>.86?'take':t>.12?'':'enroll');return lerpR(cell(C,R),BIG,t)}
 const CC=o=>tall?[W-56,(o+1)*H/4-56,56,56]:[o*W/4,H-A.lr,W/4,A.lr];
 const campF=y=>{const p=clamp((y-A.c)/A.cl)*4,i=Math.min(3,Math.floor(p));return i+(i<3?ease(seg(p-i,.5,1)):0)};
 const SC=o=>tall?cell(3,6):[(o)*W/C,H*2/3,W/C,H/3];
