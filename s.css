@@ -193,3 +193,9 @@ footer{grid-area:3/1/4/7;padding:0;gap:0;display:grid;grid-template:1fr auto/rep
 
 /* one answer leaves completely before the next arrives */
 .an i,.an span+span i{transition:transform .24s cubic-bezier(.55,0,.9,.45) 0s}.qa{transition:visibility 0s .26s}.qa.on .an i,.qa.on.was .an i,.qa.on .an span+span i{transition:transform .62s cubic-bezier(.16,.84,.3,1) 0s}.qa.on .an span+span i{transition-delay:.05s}.qa h3,.ex{transition:opacity .16s}.qa.on h3,.qa.on .ex{transition:opacity .4s .06s}
+
+/* the day: the activity leads, the time follows */
+.hr b,#seat [data-l=hour] b{font-size:clamp(26px,2.75vw,64px);line-height:.98;letter-spacing:-.035em}.hr span,#seat [data-l=hour] span{font-size:clamp(14px,1.1vw,24px)}
+@media(max-aspect-ratio:4/5){.hr b,#seat [data-l=hour] b{font-size:clamp(22px,5.4vw,46px)}.hr span,#seat [data-l=hour] span{font-size:clamp(13px,2vw,20px);line-height:1.25}}
+@media(max-height:520px) and (min-aspect-ratio:4/5){.hr b,#seat [data-l=hour] b{font-size:19px}.hr span,#seat [data-l=hour] span{font-size:12px}}
+@media(max-aspect-ratio:4/5){#seat [data-l=hour]{padding:12px;height:var(--hh,var(--ch))}}
