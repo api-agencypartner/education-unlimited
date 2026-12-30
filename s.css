@@ -157,3 +157,8 @@ footer{grid-area:3/1/4/7;padding:0;gap:0;display:grid;grid-template:1fr auto/rep
 @media(max-aspect-ratio:4/5){.door:before{display:none}.door .ico{position:static;width:clamp(30px,5.6vw,52px);min-width:0}.door.on .ico{color:var(--red)}#ji .ico{width:28px;min-width:0}#ji{left:10px;top:10px}#seat [data-l=adult] b{font-size:min(15vw,8vh)}}
 @media(max-height:520px) and (min-aspect-ratio:4/5){#ji{display:none}.door .ico{min-width:26px;width:26px}}
 .dd.open{padding:0!important;grid-area:auto!important}
+/* testimonials: hanging quotation marks, more room above */
+#voice .vq blockquote{padding-left:.4em;text-indent:-.4em}#voice .vq blockquote span{text-indent:0}
+#voice .vq figure{padding-top:clamp(24px,6.5vh,72px)}#voice .vq blockquote{font-size:min(3.8vw,7.4vh)}
+@media(max-aspect-ratio:4/5){#voice .vq figure{padding-top:clamp(22px,3.2vh,44px)}#voice .vq blockquote{font-size:min(6.2vw,3.9vh)}}
+@media(max-height:520px) and (min-aspect-ratio:4/5){#voice .vq figure{padding-top:20px}}
